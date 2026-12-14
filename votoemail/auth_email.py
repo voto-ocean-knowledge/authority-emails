@@ -64,7 +64,11 @@ def mailer(recipient, message, sender=senduser, subject="VOTO platform informati
         # send_message delivers to Bcc addresses and strips the header from the sent mail
         msg['Bcc'] = bcc
     if dry_run:
-        print(msg)
+        # Print headers and the decoded body; print(msg) would show the base64/quoted-printable encoding
+        for header, value in msg.items():
+            print(f"{header}: {value}")
+        print()
+        print(msg.get_content())
         return
     server = smtplib.SMTP(smtp_host, 587)
     server.starttls()
