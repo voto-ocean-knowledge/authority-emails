@@ -1,0 +1,461 @@
+{
+    "glider": {
+        "manufacturer": "Alseamar",
+        "model": "SeaExplorer",
+        "description": "a autonomous underwater platform that profiles the water column. By adjusting its buoyancy it will either sink or rise, which will make it glide through the water. One dive typically consist of several profiles, where the glider turns a few meters from the seabed or ocean surface before finally surfacing to send data. All this makes the platform very energy efficient, a mission generally last for one month. VOTO use the SeaExplorer gliders to collect scientific data about the ocean water column, typical parameters that we collect are: Temperature, Salinity, Pressure, Oxygen, Chlorofyll, Phycocyanin and Current speed and direction. The SeaExplorer does not have any external moving parts, such as propellers or moving fins. ",
+        "noise": "In addition to the acoustic instruments, the glider also produce noise when moving internal actuators, pumps & motors. A common pattern is to perform 4-8 cycles before surfacing where each cycle consists of: 1. Descent phase, 2. Intermediate phase a few meters from the seafloor, 3. Ascent phase. During ascent and descent the pump and internal actuators are triggered frequently but for short periods as the glider adjusts its speed and angle. However when the glider is switching to ascent or descent (intermediate phase) they will run for several seconds. ",
+        "SEA044": {
+            "name": "Martorn",
+            "wmo": "6801672",
+            "sensors": [
+                {
+                    "manufacturer": "Novega Maritime",
+                    "model": "PT9 Ninety",
+                    "band": "Narrowband",
+                    "frequency": "37.5 kHz (+/- 1kHz)",
+                    "pinging": "0.9 pulses/s",
+                    "type": "ULD",
+                    "description": "Underwater Locating Device for locating the instrument in case of fault",
+                    "url": "https://www.novega-sea.com/en/pt9-ninety.html"
+                },
+                {
+                    "manufacturer": "Nortek",
+                    "model": "Glider1000 AD2CP",
+                    "band": "25% Broadband (875kHz and 1125kHz)",
+                    "frequency": "1000 kHz",
+                    "pinging": "4 pings over 1 second every 10 seconds",
+                    "type": "ADCP",
+                    "description": "Acoustic Doppler Current Profiler. 4 transducers pinging in parallel. Scientific instrument for measuring ocean currents.",
+                    "url": "https://www.nortekgroup.com/products/signature-1000"
+                }
+            ]
+        },
+        "SEA045": {
+            "name": "Kvanne",
+            "wmo": "6801673",
+            "sensors": [
+                {
+                    "manufacturer": "Novega Maritime",
+                    "model": "PT9 Ninety",
+                    "band": "Narrowband",
+                    "frequency": "37.5 kHz (+/- 1kHz)",
+                    "pinging": "0.9 pulses/s",
+                    "type": "ULD",
+                    "description": "Underwater Locating Device for locating the instrument in case of fault",
+                    "url": "https://www.novega-sea.com/en/pt9-ninety.html"
+                },
+                {
+                    "manufacturer": "Nortek",
+                    "model": "Glider1000 AD2CP",
+                    "band": "25% Broadband (875kHz and 1125kHz)",
+                    "frequency": "1000 kHz",
+                    "pinging": "4 pings over 1 second every 10 seconds",
+                    "type": "ADCP",
+                    "description": "Acoustic Doppler Current Profiler. 4 transducers pinging in parallel. Scientific instrument for measuring ocean currents.",
+                    "url": "https://www.nortekgroup.com/products/signature-1000"
+                }
+            ]
+        },
+        "SEA055": {
+            "name": "Kaprifol",
+            "wmo": "6801674",
+            "sensors": [
+                {
+                    "manufacturer": "Novega Maritime",
+                    "model": "PT9 Ninety",
+                    "band": "Narrowband",
+                    "frequency": "37.5 kHz (+/- 1kHz)",
+                    "pinging": "0.9 pulses/s",
+                    "type": "ULD",
+                    "description": "Underwater Locating Device for locating the instrument in case of fault",
+                    "url": "https://www.novega-sea.com/en/pt9-ninety.html"
+                },
+                {
+                    "manufacturer": "Nortek",
+                    "model": "Glider1000 AD2CP",
+                    "band": "25% Broadband (875kHz and 1125kHz)",
+                    "frequency": "1000 kHz",
+                    "pinging": "4 pings over 1 second every 10 seconds",
+                    "type": "ADCP",
+                    "description": "Acoustic Doppler Current Profiler. 4 transducers pinging in parallel. Scientific instrument for measuring ocean currents.",
+                    "url": "https://www.nortekgroup.com/products/signature-1000"
+                }
+            ]
+        },
+        "SEA056": {
+            "name": "Trift",
+            "wmo": "6801675",
+            "sensors": [
+                {
+                    "manufacturer": "Novega Maritime",
+                    "model": "PT9 Ninety",
+                    "band": "Narrowband",
+                    "frequency": "37.5 kHz (+/- 1kHz)",
+                    "pinging": "0.9 pulses/s",
+                    "type": "ULD",
+                    "description": "Underwater Locating Device for locating the instrument in case of fault",
+                    "url": "https://www.novega-sea.com/en/pt9-ninety.html"
+                },
+                {
+                    "manufacturer": "Nortek",
+                    "model": "Glider1000 AD2CP",
+                    "band": "25% Broadband (875kHz and 1125kHz)",
+                    "frequency": "1000 kHz",
+                    "pinging": "4 pings over 1 second every 10 seconds",
+                    "type": "ADCP",
+                    "description": "Acoustic Doppler Current Profiler. 4 transducers pinging in parallel. Scientific instrument for measuring ocean currents.",
+                    "url": "https://www.nortekgroup.com/products/signature-1000"
+                }
+            ]
+        },
+        "SEA061": {
+            "name": "Vass",
+            "wmo": "6801706",
+            "sensors": [
+                {
+                    "manufacturer": "Alseamar",
+                    "model": "Altimeter",
+                    "band": "Narrowband",
+                    "frequency": "675 kHz",
+                    "pinging": "Burst of three pings every 10 or 20 seconds during descent",
+                    "type": "Altimeter",
+                    "description": "Bottom detection/avoidance sensor. The altimeter first samples every 20 seconds during descents, and then every 10 seconds after first detecting the sea floor. The altimeter is not active during ascents."
+                },
+                {
+                    "manufacturer": "Novega Maritime",
+                    "model": "PT9 Ninety",
+                    "band": "Narrowband",
+                    "frequency": "37.5 kHz (+/- 1kHz)",
+                    "pinging": "0.9 pulses/s",
+                    "type": "ULD",
+                    "description": "Underwater Locating Device for locating the instrument in case of fault",
+                    "url": "https://www.novega-sea.com/en/pt9-ninety.html"
+                }
+            ]
+        },
+        "SEA063": {
+            "name": "Ljung",
+            "wmo": "6801707",
+            "sensors": [
+                {
+                    "manufacturer": "Novega Maritime",
+                    "model": "PT9 Ninety",
+                    "band": "Narrowband",
+                    "frequency": "37.5 kHz (+/- 1kHz)",
+                    "pinging": "0.9 pulses/s",
+                    "type": "ULD",
+                    "description": "Underwater Locating Device for locating the instrument in case of fault",
+                    "url": "https://www.novega-sea.com/en/pt9-ninety.html"
+                },
+                {
+                    "manufacturer": "Nortek",
+                    "model": "Glider1000 AD2CP",
+                    "band": "25% Broadband (875kHz and 1125kHz)",
+                    "frequency": "1000 kHz",
+                    "pinging": "4 pings over 1 second every 10 seconds",
+                    "type": "ADCP",
+                    "description": "Acoustic Doppler Current Profiler. 4 transducers pinging in parallel. Scientific instrument for measuring ocean currents.",
+                    "url": "https://www.nortekgroup.com/products/signature-1000"
+                }
+            ]
+        },
+        "SEA066": {
+            "name": "Saltarv",
+            "wmo": "6801505",
+            "sensors": [
+                {
+                    "manufacturer": "Novega Maritime",
+                    "model": "PT9 Ninety",
+                    "band": "Narrowband",
+                    "frequency": "37.5 kHz (+/- 1kHz)",
+                    "pinging": "0.9 pulses/s",
+                    "type": "ULD",
+                    "description": "Underwater Locating Device for locating the instrument in case of fault",
+                    "url": "https://www.novega-sea.com/en/pt9-ninety.html"
+                },
+                {
+                    "manufacturer": "Nortek",
+                    "model": "Glider1000 AD2CP",
+                    "band": "25% Broadband (875kHz and 1125kHz)",
+                    "frequency": "1000 kHz",
+                    "pinging": "4 pings over 1 second every 10 seconds",
+                    "type": "ADCP",
+                    "description": "Acoustic Doppler Current Profiler. 4 transducers pinging in parallel. Scientific instrument for measuring ocean currents.",
+                    "url": "https://www.nortekgroup.com/products/signature-1000"
+                }
+            ]
+        },
+        "SEA067": {
+            "name": "Marviol",
+            "wmo": "6801507",
+            "sensors": [
+                {
+                    "manufacturer": "Novega Maritime",
+                    "model": "PT9 Ninety",
+                    "band": "Narrowband",
+                    "frequency": "37.5 kHz (+/- 1kHz)",
+                    "pinging": "0.9 pulses/s",
+                    "type": "ULD",
+                    "description": "Underwater Locating Device for locating the instrument in case of fault",
+                    "url": "https://www.novega-sea.com/en/pt9-ninety.html"
+                },
+                {
+                    "manufacturer": "Nortek",
+                    "model": "Glider1000 AD2CP",
+                    "band": "25% Broadband (875kHz and 1125kHz)",
+                    "frequency": "1000 kHz",
+                    "pinging": "4 pings over 1 second every 10 seconds",
+                    "type": "ADCP",
+                    "description": "Acoustic Doppler Current Profiler. 4 transducers pinging in parallel. Scientific instrument for measuring ocean currents.",
+                    "url": "https://www.nortekgroup.com/products/signature-1000"
+                }
+            ]
+        },
+        "SEA068": {
+            "name": "Aster",
+            "wmo": "6801602",
+            "sensors": [
+                {
+                    "manufacturer": "Novega Maritime",
+                    "model": "PT9 Ninety",
+                    "band": "Narrowband",
+                    "frequency": "37.5 kHz (+/- 1kHz)",
+                    "pinging": "0.9 pulses/s",
+                    "type": "ULD",
+                    "description": "Underwater Locating Device for locating the instrument in case of fault",
+                    "url": "https://www.novega-sea.com/en/pt9-ninety.html"
+                },
+                {
+                    "manufacturer": "Nortek",
+                    "model": "Glider1000 AD2CP",
+                    "band": "25% Broadband (875kHz and 1125kHz)",
+                    "frequency": "1000 kHz",
+                    "pinging": "4 pings over 1 second every 10 seconds",
+                    "type": "ADCP",
+                    "description": "Acoustic Doppler Current Profiler. 4 transducers pinging in parallel. Scientific instrument for measuring ocean currents.",
+                    "url": "https://www.nortekgroup.com/products/signature-1000"
+                }
+            ]
+        },
+        "SEA069": {
+            "name": "Kalmus",
+            "wmo": "6801506",
+            "sensors": [
+                {
+                    "manufacturer": "Alseamar",
+                    "model": "Altimeter",
+                    "band": "Narrowband",
+                    "frequency": "675 kHz",
+                    "pinging": "Burst of three pings every 10 or 20 seconds during descent",
+                    "type": "Altimeter",
+                    "description": "Bottom detection/avoidance sensor. The altimeter first samples every 20 seconds during descents, and then every 10 seconds after first detecting the sea floor. The altimeter is not active during ascents."
+                },
+                {
+                    "manufacturer": "Novega Maritime",
+                    "model": "PT9 Ninety",
+                    "band": "Narrowband",
+                    "frequency": "37.5 kHz (+/- 1kHz)",
+                    "pinging": "0.9 pulses/s",
+                    "type": "ULD",
+                    "description": "Underwater Locating Device for locating the instrument in case of fault",
+                    "url": "https://www.novega-sea.com/en/pt9-ninety.html"
+                }
+            ]
+        },
+        "SEA070": {
+            "name": "Scratch",
+            "wmo": "NA",
+            "sensors": [
+                {
+                    "manufacturer": "Novega Maritime",
+                    "model": "PT9 Ninety",
+                    "band": "Narrowband",
+                    "frequency": "37.5 kHz (+/- 1kHz)",
+                    "pinging": "0.9 pulses/s",
+                    "type": "ULD",
+                    "description": "Underwater Locating Device for locating the instrument in case of fault",
+                    "url": "https://www.novega-sea.com/en/pt9-ninety.html"
+                },
+                {
+                    "manufacturer": "Nortek",
+                    "model": "Glider1000 AD2CP",
+                    "band": "25% Broadband (875kHz and 1125kHz)",
+                    "frequency": "1000 kHz",
+                    "pinging": "4 pings over 1 second every 10 seconds",
+                    "type": "ADCP",
+                    "description": "Acoustic Doppler Current Profiler. 4 transducers pinging in parallel. Scientific instrument for measuring ocean currents.",
+                    "url": "https://www.nortekgroup.com/products/signature-1000"
+                }
+            ]
+        },
+        "SEA076": {
+            "name": "Fibbla",
+            "wmo": "6801665",
+            "sensors": [
+                {
+                    "manufacturer": "Novega Maritime",
+                    "model": "PT9 Ninety",
+                    "band": "Narrowband",
+                    "frequency": "37.5 kHz (+/- 1kHz)",
+                    "pinging": "0.9 pulses/s",
+                    "type": "ULD",
+                    "description": "Underwater Locating Device for locating the instrument in case of fault",
+                    "url": "https://www.novega-sea.com/en/pt9-ninety.html"
+                },
+                {
+                    "manufacturer": "Nortek",
+                    "model": "Glider1000 AD2CP",
+                    "band": "25% Broadband (875kHz and 1125kHz)",
+                    "frequency": "1000 kHz",
+                    "pinging": "4 pings over 1 second every 10 seconds",
+                    "type": "ADCP",
+                    "description": "Acoustic Doppler Current Profiler. 4 transducers pinging in parallel. Scientific instrument for measuring ocean currents.",
+                    "url": "https://www.nortekgroup.com/products/signature-1000"
+                }
+            ]
+        },
+        "SEA077": {
+            "name": "Smilla",
+            "wmo": "8901050",
+            "sensors": [
+                {
+                    "manufacturer": "Novega Maritime",
+                    "model": "PT9 Ninety",
+                    "band": "Narrowband",
+                    "frequency": "37.5 kHz (+/- 1kHz)",
+                    "pinging": "0.9 pulses/s",
+                    "type": "ULD",
+                    "description": "Underwater Locating Device for locating the instrument in case of fault",
+                    "url": "https://www.novega-sea.com/en/pt9-ninety.html"
+                },
+                {
+                    "manufacturer": "Nortek",
+                    "model": "Glider1000 AD2CP",
+                    "band": "25% Broadband (875kHz and 1125kHz)",
+                    "frequency": "1000 kHz",
+                    "pinging": "4 pings over 1 second every 10 seconds",
+                    "type": "ADCP",
+                    "description": "Acoustic Doppler Current Profiler. 4 transducers pinging in parallel. Scientific instrument for measuring ocean currents.",
+                    "url": "https://www.nortekgroup.com/products/signature-1000"
+                }
+            ]
+        },
+        "SEA078": {
+            "name": "Vresros",
+            "wmo": "8901000",
+            "sensors": [
+                {
+                    "manufacturer": "Novega Maritime",
+                    "model": "PT9 Ninety",
+                    "band": "Narrowband",
+                    "frequency": "37.5 kHz (+/- 1kHz)",
+                    "pinging": "0.9 pulses/s",
+                    "type": "ULD",
+                    "description": "Underwater Locating Device for locating the instrument in case of fault",
+                    "url": "https://www.novega-sea.com/en/pt9-ninety.html"
+                },
+                {
+                    "manufacturer": "Nortek",
+                    "model": "Glider1000 AD2CP",
+                    "band": "25% Broadband (875kHz and 1125kHz)",
+                    "frequency": "1000 kHz",
+                    "pinging": "4 pings over 1 second every 10 seconds",
+                    "type": "ADCP",
+                    "description": "Acoustic Doppler Current Profiler. 4 transducers pinging in parallel. Scientific instrument for measuring ocean currents.",
+                    "url": "https://www.nortekgroup.com/products/signature-1000"
+                }
+            ]
+        },
+        "SEA079": {
+            "name": "Loka",
+            "wmo": "8901001",
+            "sensors": [
+                {
+                    "manufacturer": "Novega Maritime",
+                    "model": "PT9 Ninety",
+                    "band": "Narrowband",
+                    "frequency": "37.5 kHz (+/- 1kHz)",
+                    "pinging": "0.9 pulses/s",
+                    "type": "ULD",
+                    "description": "Underwater Locating Device for locating the instrument in case of fault",
+                    "url": "https://www.novega-sea.com/en/pt9-ninety.html"
+                },
+                {
+                    "manufacturer": "Nortek",
+                    "model": "Glider1000 AD2CP",
+                    "band": "25% Broadband (875kHz and 1125kHz)",
+                    "frequency": "1000 kHz",
+                    "pinging": "4 pings over 1 second every 10 seconds",
+                    "type": "ADCP",
+                    "description": "Acoustic Doppler Current Profiler. 4 transducers pinging in parallel. Scientific instrument for measuring ocean currents.",
+                    "url": "https://www.nortekgroup.com/products/signature-1000"
+                }
+            ]
+        },
+        "SHW002": {
+            "name": "SHW001",
+            "wmo": "N/A",
+            "sensors": [
+                {
+                    "manufacturer": "Novega Maritime",
+                    "model": "PT9 Ninety",
+                    "band": "Narrowband",
+                    "frequency": "37.5 kHz (+/- 1kHz)",
+                    "pinging": "0.9 pulses/s",
+                    "type": "ULD",
+                    "description": "Underwater Locating Device for locating the instrument in case of fault",
+                    "url": "https://www.novega-sea.com/en/pt9-ninety.html"
+                },
+                {
+                    "manufacturer": "Nortek",
+                    "model": "Glider1000 AD2CP",
+                    "band": "25% Broadband (875kHz and 1125kHz)",
+                    "frequency": "1000 kHz",
+                    "pinging": "4 pings over 1 second every 10 seconds",
+                    "type": "ADCP",
+                    "description": "Acoustic Doppler Current Profiler. 4 transducers pinging in parallel. Scientific instrument for measuring ocean currents.",
+                    "url": "https://www.nortekgroup.com/products/signature-1000"
+                }
+            ]
+        }
+    },
+    "sailbuoy": {
+        "manufacturer": "Offshore Sensing",
+        "model": "Sailbuoy",
+        "description": "",
+        "additional": "",
+        "SB2016D": {
+            "name": "N/A"
+        },
+        "SB2017D": {
+            "name": "N/A"
+        },
+        "SB2120D": {
+            "name": "N/A"
+        },
+        "SB2121D": {
+            "name": "N/A"
+        }
+    },
+    "moorings": {
+        "AD2CP_105630": {
+            "name": "AD2CP SN105630",
+            "wmo": "N/A",
+            "mounting": "trawl cage",
+            "description": "a bottom mounted that profiles the water column. By adjusting its buoyancy it will either sink or rise, which will make it glide through the water. One dive typically consist of several profiles, where the glider turns a few meters from the seabed or ocean surface before finally surfacing to send data. All this makes the platform very energy efficient, a mission generally last for one month. VOTO use the SeaExplorer gliders to collect scientific data about the ocean water column, typical parameters that we collect are: Temperature, Salinity, Pressure, Oxygen, Chlorofyll, Phycocyanin and Current speed and direction. The SeaExplorer does not have any external moving parts, such as propellers or moving fins. ",
+            "noise": "In addition to the acoustic instruments, the mooring should not produce any additional noise, except during deployment & recovery where acoustic releases are briefly in use.",
+            "sensors": [
+                {
+                    "manufacturer": "Nortek",
+                    "model": "Signature 250",
+                    "band": "25% Broadband (875kHz and 1125kHz)",
+                    "frequency": "250 kHz",
+                    "pinging": "4 pings over 1 second every 10 seconds",
+                    "type": "ADCP",
+                    "description": "Acoustic Doppler Current Profiler. 4 transducers pinging in parallel. Scientific instrument for measuring ocean currents.",
+                    "url": "https://www.nortekgroup.com/products/signature250"
+                }
+            ]
+        }
+    }
+}
