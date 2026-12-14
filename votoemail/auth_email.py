@@ -18,11 +18,14 @@ BASE_DIR = Path(__file__).resolve().parent
 DUMPS_DIR = BASE_DIR / "dumps"
 LATEST_DIR = BASE_DIR / "latest"
 UID_FILE = BASE_DIR / "UID.txt"
+for directory in (DUMPS_DIR, LATEST_DIR):
+    directory.mkdir(parents=True, exist_ok=True)
+
 vessels_to_json()
 with open(BASE_DIR / "vessels.json") as f:
     vessels = json.load(f)
 
-platform_files = Path('latest').glob('*.txt')
+platform_files = LATEST_DIR.glob('*.txt')
 platforms = [path.name.split('.')[0] for path in platform_files]
 
 # Office365 credentials: OAuth app for reading the inbox, password for sending
