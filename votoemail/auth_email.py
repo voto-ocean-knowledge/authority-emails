@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from email.header import decode_header
 from email.message import EmailMessage
 from pathlib import Path
+from build_vessels import vessels_to_json
 
 import msal
 from dotenv import dotenv_values
@@ -17,7 +18,7 @@ BASE_DIR = Path(__file__).resolve().parent
 DUMPS_DIR = BASE_DIR / "dumps"
 LATEST_DIR = BASE_DIR / "latest"
 UID_FILE = BASE_DIR / "UID.txt"
-
+vessels_to_json()
 with open(BASE_DIR / "vessels.json") as f:
     vessels = json.load(f)
 
@@ -31,7 +32,7 @@ senduser = config['send_user']
 sendpass = config['pass_send']
 imap_host = 'outlook.office365.com'
 smtp_host = 'smtp.office365.com'
-DEFAULT_LAST_UID = 267200  # last uid if UID.txt is empty
+DEFAULT_MESSAGE_COUNT = 20  # messages to read if UID.txt is missing or empty
 
 BCC = config['bcc']
 CONTACT_ADDRESS = config['contact_address']
@@ -126,12 +127,17 @@ def dumpmail():
     imap.authenticate("XOAUTH2", lambda x: generate_auth_string(fetchuser, access_token['access_token']))
     imap.select('INBOX')
 
-    last_uid = DEFAULT_LAST_UID
-    if UID_FILE.exists() and UID_FILE.stat().st_size != 0:
-        last_uid = int(UID_FILE.read_text())
-
-    result, data = imap.uid('search', None, "UID {}:*".format(last_uid))
-    messages = data[0].split()
+    saved_uid = UID_FILE.read_text().strip() if UID_FILE.exists() else ''
+    if saved_uid:
+        last_uid = int(saved_uid)
+        result, data = imap.uid('search', None, "UID {}:*".format(last_uid))
+        messages = data[0].split()
+    else:
+        # No record of where we got to: start from the most recent messages
+        last_uid = 0
+        result, data = imap.uid('search', None, 'ALL')
+        messages = data[0].split()[-DEFAULT_MESSAGE_COUNT:]
+        print(f'No saved UID, reading the last {len(messages)} messages')
 
     for message_uid in messages:
         if int(message_uid) <= last_uid:
@@ -251,8 +257,12 @@ def packageSwedish():
                 nl = text.find('\n')
                 text = text[:nl] + '\nWMO ID: ' + vessels[ptype][fi]['wmo'] + text[nl:]
 
-            sensors = 'The ' + ptype + ' has the following acoustic instruments: \n\n'
-            for item in vessels[ptype][fi]['sensors']:
+            platform_sensors = vessels[ptype][fi]['sensors']
+            if platform_sensors:
+                sensors = 'The ' + ptype + ' has the following acoustic instruments: \n\n'
+            else:
+                sensors = 'The ' + ptype + ' has no acoustic instruments.\n\n'
+            for item in platform_sensors:
                 sensors += ('Make/model: ' + item['manufacturer'] + ' ' + item['model'] + '\n'
                             + 'Frequency: ' + item['frequency'] + '\n'
                             + 'Band: ' + item['band'] + '\n'
@@ -263,8 +273,11 @@ def packageSwedish():
                 else:
                     sensors += '\n'
 
-            noise = vessels[ptype]['noise'] + '\n\n'
-            platform = 'A ' + ptype + ' is ' + vessels[ptype]['description'] + '\n\n'
+            # Optional per-type texts; sailbuoys currently have none
+            noise = vessels[ptype].get('noise', '')
+            noise = noise + '\n\n' if noise else ''
+            description = vessels[ptype].get('description', '')
+            platform = 'A ' + ptype + ' is ' + description + '\n\n' if description else ''
 
             sendbody += text + '\n\n' + sensors + noise + platform + SEPARATOR
         except Exception:
