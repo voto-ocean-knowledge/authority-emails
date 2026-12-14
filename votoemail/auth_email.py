@@ -41,11 +41,24 @@ SWEDISH_RECIPIENT = config['swedish_recipient']
 DANISH_RECIPIENT = config['danish_recipient']
 SAILBUOY_SENDER = config['sailbuoy_sender']
 ALSEAMAR_SENDERS = tuple(a.strip() for a in config['alseamar_senders'].split(';'))
+
+
+def _parse_bool(name, default):
+    value = (config.get(name) or default).strip().lower()
+    if value in ('true', 'yes', '1'):
+        return True
+    if value in ('false', 'no', '0'):
+        return False
+    raise ValueError(f"{name} in .env must be true or false, got {value!r}")
+
+
+# When true, emails are printed instead of sent. Defaults to true if not set in .env
+DRY_RUN = _parse_bool('dry_run', 'true')
 SEPARATOR = "=" * 108 + "\n\n"
 SIGNATURE = 'Operations Team\nStiftelsen Voice of the Ocean'
 
 
-def mailer(recipient, message, sender=senduser, subject="VOTO platform information", bcc=None, dry_run=True):
+def mailer(recipient, message, sender=senduser, subject="VOTO platform information", bcc=None, dry_run=DRY_RUN):
     """
     Utility script for sending emails. You shouldn't need to change anything here
     :param recipient: email recipient
