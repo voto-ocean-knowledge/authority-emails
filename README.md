@@ -1,6 +1,6 @@
 # votoemail
 
-Sends hourly position reports for deployed VOTO platforms (gliders and sailbuoys) to the Swedish and Danish authorities.
+Sends position reports for deployed VOTO platforms (gliders and sailbuoys) every 30 minutes to the Swedish and Danish authorities.
 
 Each run of `auth_email.py`:
 
@@ -35,7 +35,7 @@ With `dry_run=true` in `.env` (the default) the emails are printed instead of se
 To send the reports hourly, add a cron job (`crontab -e`), for example:
 
 ```cron
-0 * * * * /path/to/votoemail/venv/bin/python /path/to/votoemail/auth_email.py >> /path/to/votoemail/auth_email.log 2>&1
+0,30 * * * * /path/to/votoemail/venv/bin/python /path/to/votoemail/auth_email.py >> /path/to/votoemail/auth_email.log 2>&1
 ```
 
 The script exits with status 1 if any step failed.
