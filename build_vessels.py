@@ -66,21 +66,45 @@ GLIDER_DESCRIPTION = (
     "a autonomous underwater platform that profiles the water column. By adjusting its buoyancy it will "
     "either sink or rise, which will make it glide through the water. One dive typically consist of several "
     "profiles, where the glider turns a few meters from the seabed or ocean surface before finally surfacing "
-    "to send data. All this makes the platform very energy efficient, a mission generally last for one month. "
+    "to send data. All this makes the platform very energy efficient, a mission generally last for one to two months. "
     "VOTO use the SeaExplorer gliders to collect scientific data about the ocean water column, typical "
     "parameters that we collect are: Temperature, Salinity, Pressure, Oxygen, Chlorofyll, Phycocyanin and "
-    "Current speed and direction. The SeaExplorer does not have any external moving parts, such as "
-    "propellers or moving fins. "
+    "Current speed and direction. "
 )
 
 GLIDER_NOISE = (
     "In addition to the acoustic instruments, the glider also produce noise when moving internal actuators, "
-    "pumps & motors. A common pattern is to perform 4-8 cycles before surfacing where each cycle consists of: "
+    "pumps & motors. A common pattern is to perform 2-10 cycles before surfacing where each cycle consists of: "
     "1. Descent phase, 2. Intermediate phase a few meters from the seafloor, 3. Ascent phase. During ascent "
     "and descent the pump and internal actuators are triggered frequently but for short periods as the glider "
     "adjusts its speed and angle. However when the glider is switching to ascent or descent (intermediate "
     "phase) they will run for several seconds. "
 )
+
+SHW_NOISE = (
+    "The SeaExplorer200, denoted in the serial by SHW, are equipped with two two-blade propellers in the aft which are capable "
+    "of rotating at a maximum of 1000 rpm when activated. These propellers are generally turned off and "
+    "used only when horizontal progress is needed."
+)
+
+SEA_NOISE = (
+    "The SeaExplorer1000, denoted in the serial by SEA, does not have any external moving parts, such as propellers or moving fins."
+)
+
+# Glider id prefix: model-specific sentence appended to GLIDER_NOISE
+NOISE_BY_PREFIX = {
+    "SHW": SHW_NOISE,
+    "SEA": SEA_NOISE,
+}
+
+
+def glider_noise(pid):
+    """GLIDER_NOISE followed by the extension for the glider's model (by id prefix)."""
+    for prefix, extra in NOISE_BY_PREFIX.items():
+        if pid.startswith(prefix):
+            return GLIDER_NOISE + extra
+    return GLIDER_NOISE.rstrip()
+
 
 # platform id: (name, WMO ID, sensor fit)
 GLIDERS = {
@@ -133,7 +157,7 @@ def build():
         "noise": GLIDER_NOISE,
     }
     for pid, (name, wmo, fit) in GLIDERS.items():
-        glider[pid] = {"name": name, "wmo": wmo, "sensors": sensors(fit)}
+        glider[pid] = {"name": name, "wmo": wmo, "noise": glider_noise(pid), "sensors": sensors(fit)}
 
     sailbuoy = {
         "manufacturer": "Offshore Sensing",
