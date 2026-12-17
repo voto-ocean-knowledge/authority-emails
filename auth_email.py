@@ -293,8 +293,8 @@ def packageSwedish():
                 else:
                     sensors += '\n'
 
-            # Optional per-type texts; sailbuoys currently have none
-            noise = vessels[ptype].get('noise', '')
+            # Optional texts; a platform's own noise text overrides the per-type one; sailbuoys have none
+            noise = vessels[ptype][fi].get('noise', vessels[ptype].get('noise', ''))
             noise = noise + '\n\n' if noise else ''
             description = vessels[ptype].get('description', '')
             platform = 'A ' + ptype + ' is ' + description + '\n\n' if description else ''
